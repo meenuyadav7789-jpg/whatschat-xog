@@ -1,0 +1,11 @@
+{
+  "apiKey": "AIzaSyAkZJpHGtupGS32amn3_hGEvP_UlJpD01c",
+  "appId": "1:352485274709:web:097593aacd2f7caa1510dc",
+  "authDomain": "the-space-glczw.firebaseapp.com",
+  "messagingSenderId": "352485274709",
+  "projectId": "the-space-glczw",
+  "projectNumber": "352485274709",
+  "storageBucket": "the-space-glczw.firebasestorage.app",
+  "version": "2",
+  "firestoreDatabaseId": "whatschat-db"
+}

@@ -1,0 +1,275 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "PII-free registered WhatsChat XOG user profile for discovery and presence",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "displayName": { "type": "string", "maxLength": 80 },
+        "photoUrl": { "type": "string", "maxLength": 200000 },
+        "about": { "type": "string", "maxLength": 140 },
+        "isOnline": { "type": "boolean" },
+        "lastSeenAt": { "type": "number" },
+        "privacyLastSeen": { "type": "string", "pattern": "^(everyone|contacts|nobody)$" },
+        "privacyPhoto": { "type": "string", "pattern": "^(everyone|contacts|nobody)$" },
+        "privacyAbout": { "type": "string", "pattern": "^(everyone|contacts|nobody)$" },
+        "readReceiptsEnabled": { "type": "boolean" }
+      },
+      "required": ["uid", "displayName", "photoUrl", "about", "isOnline", "lastSeenAt"]
+    },
+    "UserPrivate": {
+      "title": "User Private Details",
+      "description": "Owner-only private metadata including email, phone, FCM tokens, blocked UIDs, and security lock",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 320 },
+        "phone": { "type": "string", "maxLength": 24 },
+        "fcmTokens": { "type": "array" },
+        "blockedUids": { "type": "array" },
+        "mutedChatIds": { "type": "array" },
+        "appLockEnabled": { "type": "boolean" },
+        "twoStepPinHash": { "type": "string", "maxLength": 128 },
+        "wallpaperPref": { "type": "string", "maxLength": 256 },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["uid", "email", "updatedAt"]
+    },
+    "PhoneIndex": {
+      "title": "Hashed Phone Discovery Entry",
+      "description": "PII-free SHA-256 phoneHash lookup document enabling exact-match contact discovery without listing",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "displayName": { "type": "string", "maxLength": 80 },
+        "photoUrl": { "type": "string", "maxLength": 200000 },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["uid", "displayName", "photoUrl", "updatedAt"]
+    },
+    "SavedContact": {
+      "title": "Saved Contact",
+      "description": "Owner-only saved contact with custom name, note, and custom DP",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "peerUid": { "type": "string", "maxLength": 128 },
+        "savedName": { "type": "string", "maxLength": 80 },
+        "note": { "type": "string", "maxLength": 140 },
+        "photoUrl": { "type": "string", "maxLength": 200000 },
+        "chatId": { "type": "string", "maxLength": 140 },
+        "createdAt": { "type": "number" },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["ownerId", "savedName", "createdAt", "updatedAt"]
+    },
+    "StarredMessage": {
+      "title": "Starred Message",
+      "description": "Owner-only bookmarked message reference",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "chatId": { "type": "string", "maxLength": 140 },
+        "messageId": { "type": "string", "maxLength": 128 },
+        "senderName": { "type": "string", "maxLength": 80 },
+        "text": { "type": "string", "maxLength": 500 },
+        "messageType": { "type": "string", "maxLength": 16 },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["ownerId", "chatId", "messageId", "senderName", "text", "messageType", "createdAt"]
+    },
+    "BlockedUser": {
+      "title": "Blocked User Entry",
+      "description": "Owner-only blocked user record",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "blockedUid": { "type": "string", "maxLength": 128 },
+        "displayName": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["ownerId", "blockedUid", "displayName", "createdAt"]
+    },
+    "LinkedDevice": {
+      "title": "Linked Device Session",
+      "description": "Owner-only linked device entry",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "deviceName": { "type": "string", "maxLength": 80 },
+        "platform": { "type": "string", "maxLength": 32 },
+        "revoked": { "type": "boolean" },
+        "lastActiveAt": { "type": "number" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["ownerId", "deviceName", "platform", "revoked", "lastActiveAt", "createdAt"]
+    },
+    "AiAssistantMessage": {
+      "title": "XOG AI Assistant Message",
+      "description": "Owner-only conversation turn with Gemini AI assistant",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "role": { "type": "string", "pattern": "^(user|assistant)$" },
+        "text": { "type": "string", "maxLength": 12000 },
+        "model": { "type": "string", "maxLength": 80 },
+        "attachmentName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["ownerId", "role", "text", "createdAt"]
+    },
+    "ChatThread": {
+      "title": "Chat Thread",
+      "description": "Direct, saved-contact, or group conversation thread",
+      "type": "object",
+      "properties": {
+        "isGroup": { "type": "boolean" },
+        "title": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 300 },
+        "avatarUrl": { "type": "string", "maxLength": 200000 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "adminIds": { "type": "array" },
+        "participantIds": { "type": "array" },
+        "onlyAdminsCanSend": { "type": "boolean" },
+        "onlyAdminsEditInfo": { "type": "boolean" },
+        "inviteCode": { "type": "string", "maxLength": 32 },
+        "lastMessageText": { "type": "string", "maxLength": 500 },
+        "lastMessageSenderId": { "type": "string", "maxLength": 128 },
+        "lastMessageAt": { "type": "number" },
+        "pinnedBy": { "type": "array" },
+        "archivedBy": { "type": "array" },
+        "mutedBy": { "type": "array" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["isGroup", "ownerId", "participantIds", "lastMessageAt", "createdAt"]
+    },
+    "TypingStatus": {
+      "title": "Typing Status",
+      "description": "Ephemeral per-user typing indicator inside a chat",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "displayName": { "type": "string", "maxLength": 80 },
+        "isTyping": { "type": "boolean" },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["uid", "displayName", "isTyping", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "Chat Message",
+      "description": "Rich message supporting text, voice audio, images, videos, documents, GPS locations, edits, replies, reactions, and receipts",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string", "maxLength": 128 },
+        "senderName": { "type": "string", "maxLength": 80 },
+        "text": { "type": "string", "maxLength": 2000 },
+        "messageType": { "type": "string", "pattern": "^(text|voice|image|video|file|location|system)$" },
+        "replyToId": { "type": "string", "maxLength": 128 },
+        "replyToText": { "type": "string", "maxLength": 200 },
+        "replyToSender": { "type": "string", "maxLength": 80 },
+        "forwardedFrom": { "type": "string", "maxLength": 80 },
+        "mediaData": { "type": "string", "maxLength": 450000 },
+        "mediaName": { "type": "string", "maxLength": 120 },
+        "mediaMime": { "type": "string", "maxLength": 120 },
+        "mediaSize": { "type": "number" },
+        "mediaDurationMs": { "type": "number" },
+        "chunkCount": { "type": "number" },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "reaction": { "type": "string", "maxLength": 16 },
+        "reactions": { "type": "object" },
+        "readBy": { "type": "array" },
+        "deliveredTo": { "type": "array" },
+        "deletedBy": { "type": "array" },
+        "deletedForAll": { "type": "boolean" },
+        "editedAt": { "type": "number" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["senderId", "senderName", "text", "messageType", "createdAt"]
+    },
+    "MediaChunk": {
+      "title": "Media Chunk",
+      "description": "Base64 chunk of a video, audio, or document payload inside a chat thread",
+      "type": "object",
+      "properties": {
+        "index": { "type": "number" },
+        "senderId": { "type": "string", "maxLength": 128 },
+        "data": { "type": "string", "maxLength": 500000 },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["index", "senderId", "data", "createdAt"]
+    },
+    "StatusUpdate": {
+      "title": "Status Update",
+      "description": "24-hour Status story update",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "isPublic": { "type": "boolean" },
+        "authorName": { "type": "string", "maxLength": 80 },
+        "authorPhotoUrl": { "type": "string", "maxLength": 200000 },
+        "caption": { "type": "string", "maxLength": 300 },
+        "bgColor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "mediaData": { "type": "string", "maxLength": 450000 },
+        "viewedBy": { "type": "array" },
+        "createdAt": { "type": "number" },
+        "expiresAt": { "type": "number" }
+      },
+      "required": ["ownerId", "isPublic", "authorName", "caption", "bgColor", "createdAt", "expiresAt"]
+    },
+    "CallRecord": {
+      "title": "Call Record & WebRTC Signaling",
+      "description": "Audio/Video WebRTC call log & SDP/ICE signaling state",
+      "type": "object",
+      "properties": {
+        "callerId": { "type": "string", "maxLength": 128 },
+        "callerName": { "type": "string", "maxLength": 80 },
+        "calleeId": { "type": "string", "maxLength": 128 },
+        "calleeName": { "type": "string", "maxLength": 80 },
+        "participantIds": { "type": "array" },
+        "callType": { "type": "string", "pattern": "^(audio|video)$" },
+        "status": { "type": "string", "pattern": "^(ringing|answered|missed|ended|declined)$" },
+        "offerSdp": { "type": "string", "maxLength": 30000 },
+        "answerSdp": { "type": "string", "maxLength": 30000 },
+        "callerCandidates": { "type": "array" },
+        "calleeCandidates": { "type": "array" },
+        "durationSeconds": { "type": "number" },
+        "endedAt": { "type": "number" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["callerId", "calleeId", "participantIds", "callType", "status", "createdAt"]
+    },
+    "AbuseReport": {
+      "title": "Abuse / Spam Report",
+      "description": "Write-only user abuse report",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string", "maxLength": 128 },
+        "reportedUid": { "type": "string", "maxLength": 128 },
+        "chatId": { "type": "string", "maxLength": 140 },
+        "reason": { "type": "string", "maxLength": 120 },
+        "details": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["reporterId", "reportedUid", "reason", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": "UserProfile" },
+    "/users_private/{userId}": { "schema": "UserPrivate" },
+    "/phoneIndex/{phoneHash}": { "schema": "PhoneIndex" },
+    "/users/{userId}/contacts/{contactId}": { "schema": "SavedContact" },
+    "/users/{userId}/starred/{starId}": { "schema": "StarredMessage" },
+    "/users/{userId}/blocked/{blockedUid}": { "schema": "BlockedUser" },
+    "/users/{userId}/linkedDevices/{deviceId}": { "schema": "LinkedDevice" },
+    "/users/{userId}/aiMessages/{msgId}": { "schema": "AiAssistantMessage" },
+    "/chats/{chatId}": { "schema": "ChatThread" },
+    "/chats/{chatId}/typing/{uid}": { "schema": "TypingStatus" },
+    "/chats/{chatId}/messages/{messageId}": { "schema": "ChatMessage" },
+    "/chats/{chatId}/messages/{messageId}/chunks/{chunkId}": { "schema": "MediaChunk" },
+    "/statusUpdates/{statusId}": { "schema": "StatusUpdate" },
+    "/calls/{callId}": { "schema": "CallRecord" },
+    "/reports/{reportId}": { "schema": "AbuseReport" }
+  }
+}

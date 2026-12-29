@@ -1,0 +1,43 @@
+# Dependencies & builds
+node_modules/
+apk_host/node_modules/
+dist/
+android_app/build/
+android_app/.dart_tool/
+android_app/.gradle/
+android_app/android/.gradle/
+android_app/android/local.properties
+android_app/android/app/build/
+android_app/.idea/
+*.iml
+
+# Secrets & signing keys
+.env*
+android_keys/
+*.jks
+*.keystore
+
+# Binaries & temp uploads
+*.apk
+*.aab
+upload/
+
+# Home directory & tool caches
+.android/
+.bash_logout
+.bashrc
+.cache/
+.config/
+.dart-tool/
+.dartServer/
+.firebaserc
+.gcloudignore
+.gemini/
+.gitconfig
+.gradle/
+.kotlin/
+.local/
+.npm/
+.profile
+.pub-cache/
+.DS_Store

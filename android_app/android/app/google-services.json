@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "352485274709",
+    "project_id": "the-space-glczw",
+    "storage_bucket": "the-space-glczw.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:352485274709:android:f7e135a0ca700d9b1510dc",
+        "android_client_info": {
+          "package_name": "com.whatschat.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "352485274709-jo449j1n5igicuef8evk36jfl02rh73s.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCCypexmn6DWEe5-RY5W7sx1oxnMMD74R8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "352485274709-jo449j1n5igicuef8evk36jfl02rh73s.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
